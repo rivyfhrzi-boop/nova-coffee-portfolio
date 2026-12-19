@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NOVA Coffee - Specialty coffee, handcrafted with passion.">
+  <title>NOVA COFFEE | Crafted for Your Moments</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --dark: #171510;
+      --brown: #72513b;
+      --cream: #f5f0e8;
+      --white: #fffdf9;
+      --muted: #9a9186;
+      --gold: #c49a65;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--dark);
+      background: var(--white);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,253,249,.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #eee8df;
+    }
+
+    .navbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: var(--brown);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      list-style: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--brown);
+    }
+
+    .nav-cta, .btn {
+      display: inline-block;
+      background: var(--dark);
+      color: white;
+      padding: 13px 23px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: .3s;
+      border: 1px solid var(--dark);
+    }
+
+    .nav-cta:hover, .btn:hover {
+      background: var(--brown);
+      border-color: var(--brown);
+      transform: translateY(-2px);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(20,17,13,.88), rgba(20,17,13,.35)),
+        url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1800&q=85') center/cover;
+    }
+
+    .hero-content {
+      max-width: 650px;
+      padding: 100px 0;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 7vw, 76px);
+      line-height: 1.12;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      color: #e3ddd4;
+      line-height: 1.9;
+      max-width: 490px;
+      font-size: 15px;
+      margin-bottom: 32px;
+    }
+
+    .btn-light {
+      background: var(--cream);
+      color: var(--dark);
+      border-color: var(--cream);
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 48px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 13px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(32px, 4vw, 46px);
+      margin-bottom: 15px;
+    }
+
+    .section-heading p {
+      color: #777067;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .about-image {
+      height: 440px;
+      background: url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1000&q=85') center/cover;
+    }
+
+    .about-text h2 {
+      font-size: 43px;
+      line-height: 1.2;
+      margin-bottom: 22px;
+    }
+
+    .about-text p {
+      color: #777067;
+      font-size: 14px;
+      line-height: 2;
+      margin-bottom: 25px;
+    }
+
+    .menu-section {
+      background: var(--cream);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .menu-card {
+      background: var(--white);
+      transition: .3s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 35px rgba(0,0,0,.08);
+    }
+
+    .menu-image {
+      height: 245px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .menu-info {
+      padding: 23px;
+    }
+
+    .menu-info h3 {
+      font-size: 23px;
+      margin-bottom: 9px;
+    }
+
+    .menu-info p {
+      color: #81786e;
+      font-size: 13px;
+      line-height: 1.7;
+      min-height: 44px;
+    }
+
+    .price {
+      color: var(--brown);
+      font-weight: 700;
+      margin-top: 17px;
+    }
+
+    .experience {
+      text-align: center;
+      color: white;
+      background:
+        linear-gradient(rgba(20,17,13,.78), rgba(20,17,13,.78)),
+        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=85') center/cover;
+      padding: 105px 20px;
+    }
+
+    .experience h2 {
+      font-size: clamp(35px, 5vw, 52px);
+      margin-bottom: 18px;
+    }
+
+    .experience p {
+      max-width: 550px;
+      margin: 0 auto 30px;
+      color: #e2ddd6;
+      line-height: 1.9;
+      font-size: 14px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+    }
+
+    .contact-info h2 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    .contact-info p {
+      color: #777067;
+      line-height: 1.9;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .contact-item {
+      margin: 18px 0;
+      font-size: 14px;
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .contact-panel {
+      background: var(--cream);
+      padding: 35px;
+    }
+
+    .contact-panel h3 {
+      font-size: 27px;
+      margin-bottom: 15px;
+    }
+
+    .contact-panel p {
+      color: #777067;
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 23px;
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 35px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    footer p {
+      color: #aaa198;
+      font-size: 12px;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 23px;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        height: 68px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        padding: 25px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+        border-bottom: 1px solid #eee8df;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hero {
+        min-height: 560px;
+      }
+
+      .about-grid, .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .about-image {
+        height: 320px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 70px 0;
+      }
+
+      .about-text h2, .contact-info h2 {
+        font-size: 35px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar container">
+      <a href="#home" class="logo">NOVA<span>.</span></a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#menu">OUR MENU</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+        <li><a href="#contact" class="nav-cta">VISIT US</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Specialty Coffee Experience</div>
+          <h1>Crafted for Your Moments.</h1>
+          <p>
+            Discover the art of exceptional coffee.
+            Carefully selected beans, crafted with passion,
+            and served to make every moment meaningful.
+          </p>
+          <a href="#menu" class="btn btn-light">EXPLORE OUR MENU</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-image"></div>
+
+        <div class="about-text">
+          <div class="eyebrow">Our Story</div>
+          <h2>More Than Just a Cup of Coffee.</h2>
+          <p>
+            NOVA Coffee is a place where quality coffee meets
+            meaningful moments. We believe every cup has a story,
+            from carefully selected coffee beans to the hands
+            that prepare it.
+          </p>
+          <p>
+            Whether you need a quiet moment, a place to work,
+            or time with friends, we are here to make it special.
+          </p>
+          <a href="#contact" class="btn">DISCOVER NOVA</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Our Selection</div>
+          <h2>Made with Passion.</h2>
+          <p>
+            Explore our signature drinks, made from selected
+            ingredients and prepared fresh for every order.
+          </p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-image"
+              style="background-image:url('https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=85')">
+            </div>
+            <div class="menu-info">
+              <h3>Signature Latte</h3>
+              <p>Rich espresso blended with smooth, creamy milk.</p>
+              <div class="price">Rp28.000</div>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-image"
+              style="background-image:url('https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=85')">
+            </div>
+            <div class="menu-info">
+              <h3>Caramel Macchiato</h3>
+              <p>A balanced combination of espresso and caramel.</p>
+              <div class="price">Rp32.000</div>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-image"
+              style="background-image:url('https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=85')">
+            </div>
+            <div class="menu-info">
+              <h3>Classic Americano</h3>
+              <p>Bold espresso with a clean and refreshing finish.</p>
+              <div class="price">Rp22.000</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience">
+      <div class="eyebrow">The NOVA Experience</div>
+      <h2>Your Everyday Coffee Escape.</h2>
+      <p>
+        Take a break from the ordinary. Enjoy quality coffee,
+        warm hospitality, and a comfortable space made for you.
+      </p>
+      <a href="#contact" class="btn btn-light">FIND OUR LOCATION</a>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <div class="eyebrow">Get in Touch</div>
+          <h2>Let's Make Your Day Better.</h2>
+          <p>
+            Have a question or want to place an order?
+            Contact our team and we will be happy to help.
+          </p>
+
+          <div class="contact-item">
+            <strong>Our Location</strong>
+            Jl. Coffee Street No. 10, Jakarta, Indonesia
+          </div>
+
+          <div class="contact-item">
+            <strong>Opening Hours</strong>
+            Monday - Sunday, 09.00 - 22.00
+          </div>
+
+          <div class="contact-item">
+            <strong>Contact</strong>
+            hello@novacoffee.example
+          </div>
+        </div>
+
+        <div class="contact-panel">
+          <h3>Ready for Your Coffee?</h3>
+          <p>
+            Send us a message through WhatsApp to ask about
+            our menu, availability, or reservations.
+          </p>
+          <!-- Ganti nomor contoh ini dengan nomor WhatsApp milik bisnis klien -->
+          <a
+            class="btn"
+            href="https://wa.me/6281234567890?text=Hello%20NOVA%20Coffee"
+            target="_blank"
+            rel="noopener">
+            CONTACT VIA WHATSAPP
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-logo">NOVA COFFEE.</div>
+      <p>© 2026 NOVA Coffee. Portfolio demonstration project.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
